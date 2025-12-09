@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Amirhossein Naderi Portfolio{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/contact">Contact</a></li>
+
+            </ul>
+            <button onclick="toggleTheme('light')">Light Theme</button>
+            <button onclick="toggleTheme('dark')">Dark Theme</button>
+            <button onclick="toggleTheme('ocean')">Ocean Theme</button>
+            <button onclick="toggleTheme('sunny')">Sunny Theme</button>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Amirhossein Naderi. All Rights Reserved.</p>
+    </footer>
+    <script>
+        // Function to toggle between themes (Light, Dark, Ocean, Sunny)
+        function toggleTheme(newTheme) {
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Apply the saved theme from localStorage on page load
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+    </script>
+
+</body>
+</html>

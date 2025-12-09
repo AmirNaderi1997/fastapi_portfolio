@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - My Portfolio</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/projects">Projects</a></li>
+            </ul>
+            <button onclick="toggleTheme('light')">Light Theme</button>
+            <button onclick="toggleTheme('dark')">Dark Theme</button>
+            <button onclick="toggleTheme('ocean')">Ocean Theme</button>
+            <button onclick="toggleTheme('sunny')">Sunny Theme</button>
+        </nav>
+    </header>
+
+    <section>
+        <h1>My Projects</h1>
+
+        <!-- NASA Daily Picture Section -->
+        <div>
+            <h2>{{ nasa_title }}</h2>
+            <p>{{ nasa_explanation }}</p>
+            <img src="{{ nasa_image }}" alt="NASA Daily Picture" width="100%" />
+        </div>
+        <!-- Content Aggregator Section -->
+        <div>
+            <h2>Content Aggregator</h2>
+            <ul>
+                {% for item in content_aggregator %}
+                    <li>
+                        <a href="{{ item.url }}" target="_blank">{{ item.title }}</a>
+                        <p>{{ item.description }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h2>Featured Projects</h2>
+            <ul>
+                {% for project in featured_projects %}
+                    <li>
+                        <a href="{{ project.link }}" target="_blank">{{ project.title }}</a>
+                        <p>{{ project.description }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Amirhossein Naderi. All Rights Reserved.</p>
+    </footer>
+    <script>
+        // Function to toggle between themes (Light, Dark, Ocean, Sunny)
+        function toggleTheme(newTheme) {
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Apply the saved theme from localStorage on page load
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+    </script>
+</body>
+</html>

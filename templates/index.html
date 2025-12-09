@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Home · {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-main">
+    <h1>{{ profile.name }}</h1>
+    <p class="hero-tagline">{{ profile.tagline }}</p>
+    <p class="hero-bio">{{ profile.bio }}</p>
+
+    <div class="hero-meta">
+      <span class="pill">📍 {{ profile.location }}</span>
+      <a class="pill pill-link" href="{{ profile.links.github }}" target="_blank">GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <h2>Skills</h2>
+    <ul class="skills-list">
+      {% for skill in skills %}
+      <li>{{ skill }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+
+  <div class="grid">
+    {% for project in projects %}
+    <article class="card">
+      <h3>{{ project.name }}</h3>
+      <p class="card-description">{{ project.description }}</p>
+      <div class="tags">
+        {% for tech in project.tech %}
+        <span class="tag">{{ tech }}</span>
+        {% endfor %}
+      </div>
+      <div class="card-actions">
+        {% if project.github and project.github != "#" %}
+        <a href="{{ project.github }}" target="_blank">GitHub</a>
+        {% endif %}
+        {% if project.demo and project.demo != "#" %}
+        <a href="{{ project.demo }}" target="_blank">Live demo</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

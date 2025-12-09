@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - My Portfolio</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <button onclick="toggleTheme('light')">Light Theme</button>
+            <button onclick="toggleTheme('dark')">Dark Theme</button>
+            <button onclick="toggleTheme('ocean')">Ocean Theme</button>
+            <button onclick="toggleTheme('sunny')">Sunny Theme</button>
+        </nav>
+    </header>
+
+    <section>
+        <h1>Contact Me</h1>
+        <p>If you would like to get in touch with me, feel free to reach out through the form below or via my social media links.</p>
+
+        <!-- Contact Form -->
+        <form action="/submit-contact" method="POST">
+            <div>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <div>
+                <button type="submit">Send Message</button>
+            </div>
+        </form>
+
+        <!-- Social Media Links -->
+        <div>
+            <h2>Connect with me on Social Media</h2>
+            <ul>
+                <li><a href="https://github.com/amirnaderi1997" target="_blank">GitHub</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Amirhossein Naderi. All Rights Reserved.</p>
+    </footer>
+    <script>
+        // Function to toggle between themes (Light, Dark, Ocean, Sunny)
+        function toggleTheme(newTheme) {
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Apply the saved theme from localStorage on page load
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+    </script>
+</body>
+</html>
